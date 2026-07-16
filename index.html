@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <script>
+    // Garante que a página sempre abra do topo, mesmo com #âncora ou histórico de rolagem na URL
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    if (window.location.hash) {
+      history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+    window.scrollTo(0, 0);
+  </script>
+  <title>Dr Diesel Auto Elétrica e Injeção Eletrônica</title>
+  <meta name="description" content="Dr Diesel — auto elétrica, injeção eletrônica e diagnóstico computadorizado para carros, caminhões, ônibus e máquinas agrícolas em Marabá/PA. Atendimento transparente e tecnologia de ponta.">
+  <meta name="robots" content="index, follow">
+  <meta name="author" content="Dr Diesel Elétrica E Injeção Eletrônica Ltda">
+  <meta name="theme-color" content="#121212">
+  <link rel="canonical" href="https://www.drdiesel.com.br/">
+
+  <!-- Open Graph -->
+  <meta property="og:type"        content="website">
+  <meta property="og:url"         content="https://www.drdiesel.com.br/">
+  <meta property="og:title"       content="Dr Diesel Auto Elétrica e Injeção Eletrônica">
+  <meta property="og:description" content="Auto elétrica, injeção eletrônica e diagnóstico computadorizado para carros, caminhões, ônibus e máquinas agrícolas em Marabá/PA.">
+  <meta property="og:image"       content="images/og-image.jpg">
+  <meta property="og:locale"      content="pt_BR">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card"        content="summary_large_image">
+  <meta name="twitter:title"       content="Dr Diesel Auto Elétrica e Injeção Eletrônica">
+  <meta name="twitter:description" content="Auto elétrica, injeção eletrônica e diagnóstico computadorizado em Marabá/PA.">
+  <meta name="twitter:image"       content="images/og-image.jpg">
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="images/favicon-512.png">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+  <!-- JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoRepair",
+    "name": "Dr Diesel Auto Elétrica e Injeção Eletrônica",
+    "legalName": "Dr Diesel Elétrica E Injeção Eletrônica Ltda",
+    "image": "https://www.drdiesel.com.br/images/og-image.jpg",
+    "telephone": "+5594992796896",
+    "email": "drdiesel2026@gmail.com",
+    "taxID": "60.794.825/0001-57",
+    "priceRange": "$$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "Rod. PA-150, s/n, Folha IND, Quadra 22, Lote 05-A",
+      "addressLocality": "Marabá",
+      "addressRegion": "PA",
+      "addressCountry": "BR"
+    },
+    "openingHoursSpecification": {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": ["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"],
+      "opens": "08:00",
+      "closes": "19:00"
+    },
+    "sameAs": []
+  }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* ── RESET ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; overflow-x: hidden; scroll-padding-top: 88px; -webkit-text-size-adjust: 100%; }
+    body { font-family: var(--ff-corpo); color: var(--texto); background: var(--branco); line-height: 1.7; overflow-x: hidden; overflow-wrap: break-word; }
+    a { text-decoration: none; color: inherit; -webkit-tap-highlight-color: transparent; }
+    button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; cursor: pointer; background: none; border: none; font-family: inherit; }
+    img { max-width: 100%; display: block; }
+    ul { list-style: none; }
+    svg { display: block; }
+
+    /* ── VARIÁVEIS (60% branco / 30% preto / 10% vermelho) ── */
+    :root {
+      --preto:      #121212;
+      --preto-2:    #1C1C1C;
+      --preto-3:    #262626;
+      --vermelho:   #E30613;
+      --vermelho-2: #FF2130;
+      --vermelho-3: #B8050F;
+      --cinza:      #C7C7C7;
+      --cinza-2:    #8A8A8A;
+      --branco:     #FFFFFF;
+      --off-white:  #F6F6F6;
+      --texto:      #1C1C1C;
+      --texto-leve: #5C5C5C;
+      --header-h:   84px;
+      --radius:     6px;
+      --radius-lg:  12px;
+      --ff-titulo:  'Barlow Condensed', sans-serif;
+      --ff-corpo:   'Inter', sans-serif;
+      --sombra:     0 10px 36px rgba(0,0,0,0.14);
+    }
+
+    .container { width: 90%; max-width: 1180px; margin: 0 auto; }
+    section { padding: 96px 0; }
+
+    h1, h2, h3 { font-family: var(--ff-titulo); text-transform: uppercase; letter-spacing: .01em; }
+
+    /* ── SCROLL PROGRESS ── */
+    .scroll-progress { position: fixed; top: 0; left: 0; height: 3px; width: 0%; background: var(--vermelho); z-index: 2001; transition: width .08s linear; }
+
+    /* ════════ HEADER ════════ */
+    #header { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; height: var(--header-h); background: rgba(255,255,255,0.97); backdrop-filter: blur(10px); border-bottom: 1px solid rgba(18,18,18,0.08); transition: box-shadow .3s; }
+    #header.scrolled { box-shadow: 0 4px 24px rgba(18,18,18,0.1); }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; height: 100%; gap: 20px; }
+    .logo-wrap img { height: 52px; width: auto; }
+
+    .nav-links { display: flex; align-items: center; gap: 26px; }
+    .nav-links a:not(.nav-cta) { font-family: var(--ff-corpo); font-size: .82rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--texto); position: relative; transition: color .2s; }
+    .nav-links a:not(.nav-cta)::after { content: ''; position: absolute; bottom: -6px; left: 0; width: 0; height: 2px; background: var(--vermelho); transition: width .25s; }
+    .nav-links a:not(.nav-cta):hover { color: var(--vermelho); }
+    .nav-links a:not(.nav-cta):hover::after { width: 100%; }
+    .nav-links a.active { color: var(--vermelho); }
+    .nav-links a.active::after { width: 100%; }
+
+    .nav-cta { display: inline-flex; align-items: center; gap: 8px; background: var(--vermelho); color: var(--branco); padding: 11px 20px; border-radius: 999px; font-size: .8rem; font-weight: 700; letter-spacing: .02em; text-transform: uppercase; transition: background .25s, transform .2s; border: 1.5px solid var(--vermelho); }
+    .nav-cta svg { width: 16px; height: 16px; fill: var(--branco); }
+    .nav-cta:hover { background: var(--vermelho-3); border-color: var(--vermelho-3); transform: translateY(-1px); }
+
+    .hamburger { display: none; flex-direction: column; gap: 5px; padding: 8px; }
+    .hamburger span { width: 26px; height: 2px; background: var(--preto); border-radius: 2px; transition: transform .3s, opacity .3s; }
+    .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+    .hamburger.open span:nth-child(2) { opacity: 0; }
+    .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+    #navMenu { display: none; position: fixed; top: var(--header-h); left: 0; right: 0; background: var(--preto); border-top: 2px solid var(--vermelho); max-height: 0; overflow: hidden; transition: max-height .35s ease; z-index: 999; }
+    #navMenu.open { max-height: 420px; }
+    #navMenu ul { padding: 1rem 1.5rem 1.5rem; }
+    #navMenu ul li a { display: flex; align-items: center; padding: 15px 0; color: rgba(255,255,255,.85); font-size: .88rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; border-bottom: 1px solid rgba(255,255,255,.08); }
+    #navMenu ul li:last-child a { border-bottom: none; color: var(--vermelho-2); }
+
+    /* ════════ HERO ════════ */
+    #hero { min-height: 100vh; min-height: 100svh; padding-top: var(--header-h); display: flex; align-items: center; position: relative; background-image: url('images/oficina-fachada.jpg'); background-size: cover; background-position: center 55%; will-change: background-position; }
+    #hero::before { content: ''; position: absolute; inset: 0; background: linear-gradient(100deg, rgba(12,12,12,0.94) 0%, rgba(12,12,12,0.88) 55%, rgba(12,12,12,0.6) 100%); }
+
+    /* ── FAIXA MARQUEE ── */
+    .marquee-strip { background: var(--preto); border-top: 1px solid rgba(227,6,19,.25); border-bottom: 1px solid rgba(227,6,19,.25); overflow: hidden; padding: 16px 0; white-space: nowrap; }
+    .marquee-strip:hover .marquee-track { animation-play-state: paused; }
+    .marquee-track { display: inline-flex; animation: marquee 30s linear infinite; }
+    .marquee-item { display: inline-flex; align-items: center; color: var(--vermelho-2); font-family: var(--ff-titulo); font-size: 1.05rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; padding: 0 28px; }
+    .marquee-sep { color: rgba(255,255,255,.3); margin-left: 28px; font-style: normal; }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+    /* ── TILT 3D ── */
+    .tilt-card { transition: transform .3s ease, box-shadow .3s, border-color .3s, background .3s; transform-style: preserve-3d; will-change: transform; }
+    .hero-inner { position: relative; z-index: 1; max-width: 680px; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 10px; border: 1px solid rgba(227,6,19,0.5); background: rgba(227,6,19,0.12); color: var(--vermelho-2); font-family: var(--ff-corpo); font-size: .74rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: 9px 18px; border-radius: 999px; margin-bottom: 26px; }
+    .hero-badge svg { width: 14px; height: 14px; fill: var(--vermelho-2); }
+    #hero h1 { font-size: clamp(3rem, 7vw, 5.2rem); font-weight: 800; color: var(--branco); line-height: .96; margin-bottom: 18px; }
+    #hero h1 span { color: var(--vermelho-2); }
+    #hero h2 { font-family: var(--ff-corpo); text-transform: none; letter-spacing: 0; font-size: clamp(1.02rem, 2vw, 1.22rem); font-weight: 500; color: rgba(255,255,255,.82); margin-bottom: 20px; max-width: 560px; }
+    .hero-slogan { display: inline-block; font-family: var(--ff-titulo); font-size: clamp(1.1rem, 2vw, 1.4rem); font-weight: 700; color: var(--cinza); text-transform: uppercase; letter-spacing: .02em; margin-bottom: 34px; border-left: 3px solid var(--vermelho); padding-left: 14px; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 16px; margin-bottom: 44px; }
+    .hero-meta { display: flex; gap: 36px; padding-top: 28px; border-top: 1px solid rgba(255,255,255,.15); flex-wrap: wrap; }
+    .hero-meta-item strong { display: block; font-family: var(--ff-titulo); font-size: 1.5rem; color: var(--vermelho-2); font-weight: 800; }
+    .hero-meta-item span { font-size: .74rem; color: rgba(255,255,255,.65); text-transform: uppercase; letter-spacing: .05em; }
+
+    /* ── BOTÕES (contraste WCAG AA em todos os estados) ── */
+    .btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 9px; font-family: var(--ff-corpo); font-weight: 700; font-size: .85rem; letter-spacing: .03em; text-transform: uppercase; padding: 15px 30px; border-radius: 999px; overflow: hidden; transition: background .25s, color .25s, transform .2s, box-shadow .25s, border-color .25s; border: 1.5px solid transparent; }
+    .btn svg { width: 18px; height: 18px; }
+    .btn:active { transform: scale(.98); }
+    .btn:focus-visible { outline: 2px solid var(--vermelho-2); outline-offset: 3px; }
+    .btn::after { content: ''; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(100deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.35) 50%, rgba(255,255,255,0) 100%); transform: skewX(-18deg); pointer-events: none; }
+    .btn:hover::after { animation: shine .85s ease; }
+    @keyframes shine { from { left: -60%; } to { left: 130%; } }
+
+    .btn-vermelho { background: var(--vermelho); color: var(--branco); border-color: var(--vermelho); }
+    .btn-vermelho:hover { background: var(--vermelho-3); border-color: var(--vermelho-3); color: var(--branco); transform: translateY(-2px); box-shadow: 0 10px 26px rgba(227,6,19,.35); }
+
+    .btn-outline-w { background: rgba(255,255,255,.1); color: var(--branco); border-color: rgba(255,255,255,.6); }
+    .btn-outline-w:hover { background: var(--branco); color: var(--preto); border-color: var(--branco); transform: translateY(-2px); }
+
+    .btn-preto { background: var(--preto); color: var(--branco); border-color: var(--preto); }
+    .btn-preto:hover { background: var(--vermelho); border-color: var(--vermelho); color: var(--branco); transform: translateY(-2px); box-shadow: 0 10px 26px rgba(0,0,0,.25); }
+
+    .btn-outline-preto { background: rgba(18,18,18,.06); color: var(--preto); border-color: rgba(18,18,18,.5); }
+    .btn-outline-preto:hover { background: var(--preto); color: var(--branco); border-color: var(--preto); transform: translateY(-2px); }
+
+    /* ── TÍTULOS DE SEÇÃO ── */
+    .section-eyebrow { display: inline-flex; align-items: center; gap: 12px; color: var(--vermelho); font-family: var(--ff-corpo); font-size: .75rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 14px; }
+    .section-eyebrow::before { content: ''; width: 30px; height: 2px; background: var(--vermelho); }
+    .section-eyebrow.light { color: var(--vermelho-2); }
+    .section-eyebrow.light::before { background: var(--vermelho-2); }
+    .section-eyebrow.center { justify-content: center; }
+    .section-title { position: relative; font-size: clamp(2.1rem, 3.8vw, 3rem); font-weight: 800; line-height: 1.05; margin-bottom: 18px; display: inline-block; }
+    .section-title span { color: var(--vermelho); }
+    .section-title.light { color: var(--branco); }
+    .section-title.light span { color: var(--vermelho-2); }
+    .section-title::after { content: ''; position: absolute; left: 0; bottom: -8px; width: 0; height: 3px; background: var(--vermelho); transition: width .7s cubic-bezier(0.22,1,0.36,1); }
+    .section-title.light::after { background: var(--vermelho-2); }
+    .section-title.line-active::after { width: 64px; }
+    div[style*="text-align:center"] .section-title::after { left: 50%; transform: translateX(-50%); }
+    .section-desc { font-size: 1rem; color: var(--texto-leve); max-width: 600px; line-height: 1.85; text-transform: none; }
+    .section-desc.light { color: rgba(255,255,255,.72); }
+    .section-desc.center { margin: 0 auto; text-align: center; }
+
+    /* ════════ SOBRE ════════ */
+    #sobre {
+      position: relative; overflow: hidden;
+      background-image: linear-gradient(rgba(246,246,246,.84), rgba(246,246,246,.84)), url('images/bg-sobre-motor.jpg');
+      background-size: cover; background-position: center;
+    }
+    #sobre .container { position: relative; z-index: 1; }
+    .sobre-grid { display: grid; grid-template-columns: .95fr 1.05fr; gap: 64px; align-items: center; }
+    .sobre-media { position: relative; }
+    .sobre-frame { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--sombra); }
+    .sobre-frame img { width: 100%; height: 480px; object-fit: cover; }
+    .sobre-selo { position: absolute; right: -20px; bottom: -20px; background: var(--preto); color: var(--branco); border-radius: var(--radius-lg); padding: 22px 26px; text-align: center; border: 3px solid var(--branco); box-shadow: var(--sombra); }
+    .sobre-selo strong { display: block; font-family: var(--ff-titulo); font-size: 2rem; color: var(--vermelho-2); line-height: 1; font-weight: 800; }
+    .sobre-selo span { font-size: .7rem; text-transform: uppercase; letter-spacing: .05em; color: rgba(255,255,255,.75); }
+    .sobre-text p { color: var(--texto-leve); margin-bottom: 16px; font-size: .98rem; text-transform: none; }
+
+    /* ════════ MISSÃO & VISÃO ════════ */
+    #mv { background: var(--branco); }
+    .mv-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+    .mv-card { background: var(--off-white); border: 1px solid rgba(18,18,18,.08); border-radius: var(--radius-lg); padding: 38px 40px; transition: transform .3s, box-shadow .3s; }
+    .mv-card:hover { transform: translateY(-6px); box-shadow: var(--sombra); }
+    .mv-icon { display: inline-flex; align-items: center; justify-content: center; width: 58px; height: 58px; border-radius: 50%; background: var(--preto); margin-bottom: 22px; transition: transform .35s ease, background .35s ease; }
+    .mv-icon svg { width: 26px; height: 26px; fill: none; stroke: var(--vermelho-2); stroke-width: 1.6; }
+    .mv-card:hover .mv-icon { transform: scale(1.1) rotate(-6deg); background: var(--vermelho); }
+    .mv-card h3 { font-size: 1.6rem; font-weight: 700; margin-bottom: 14px; }
+    .mv-card p { color: var(--texto-leve); font-size: .95rem; line-height: 1.8; text-transform: none; }
+
+    /* ════════ VALORES ════════ */
+    #valores {
+      position: relative; overflow: hidden;
+      background-image: linear-gradient(rgba(12,12,12,.8), rgba(12,12,12,.8)), url('images/bg-valores-chaves.jpg');
+      background-size: cover; background-position: center;
+    }
+    #valores::before { content: ''; position: absolute; top: -180px; right: -180px; width: 480px; height: 480px; border-radius: 50%; background: radial-gradient(circle, rgba(227,6,19,.16) 0%, transparent 70%); pointer-events: none; }
+    #valores::after { content: ''; position: absolute; bottom: -200px; left: -200px; width: 460px; height: 460px; border-radius: 50%; background: radial-gradient(circle, rgba(227,6,19,.1) 0%, transparent 70%); pointer-events: none; }
+    #valores .container { position: relative; z-index: 1; }
+    .valores-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+    .valor-card { background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.1); border-radius: var(--radius-lg); padding: 30px 24px; text-align: left; transition: transform .3s, border-color .3s, background .3s; }
+    .valor-card:hover { transform: translateY(-5px); border-color: rgba(227,6,19,.5); background: rgba(255,255,255,.07); }
+    .valor-num { font-family: var(--ff-titulo); font-size: 1.5rem; font-weight: 800; color: var(--vermelho); margin-bottom: 12px; display: block; transition: transform .35s ease, color .35s ease; }
+    .valor-card:hover .valor-num { transform: scale(1.15); color: var(--vermelho-2); }
+    .valor-card h3 { font-size: 1.05rem; font-weight: 700; color: var(--branco); margin-bottom: 8px; }
+    .valor-card p { font-size: .85rem; color: rgba(255,255,255,.6); line-height: 1.6; text-transform: none; }
+
+    /* ════════ SERVIÇOS ════════ */
+    #servicos {
+      position: relative; overflow: hidden;
+      background-image: linear-gradient(rgba(246,246,246,.86), rgba(246,246,246,.86)), url('images/bg-servicos-ferramentas.jpg');
+      background-size: cover; background-position: center;
+    }
+    #servicos .container { position: relative; z-index: 1; }
+    .servicos-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; }
+    .servico-card { background: var(--branco); border: 1px solid rgba(18,18,18,.08); border-radius: var(--radius-lg); padding: 34px 26px; transition: transform .3s, box-shadow .3s; }
+    .servico-card:hover { transform: translateY(-6px); box-shadow: var(--sombra); }
+    .servico-icon { display: inline-flex; align-items: center; justify-content: center; width: 56px; height: 56px; border-radius: var(--radius); background: var(--preto); margin-bottom: 22px; transition: background .3s, transform .3s; }
+    .servico-icon svg { width: 26px; height: 26px; fill: none; stroke: var(--vermelho-2); stroke-width: 1.7; }
+    .servico-card:hover .servico-icon { background: var(--vermelho); transform: rotate(-6deg); }
+    .servico-card h3 { font-size: 1.3rem; font-weight: 700; margin-bottom: 10px; }
+    .servico-card p { color: var(--texto-leve); font-size: .9rem; line-height: 1.75; text-transform: none; }
+
+    /* ════════ GALERIA ════════ */
+    #galeria { background: var(--branco); }
+    .galeria-grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-auto-rows: 240px; gap: 16px; }
+    .galeria-item { position: relative; border-radius: var(--radius-lg); overflow: hidden; cursor: pointer; }
+    .galeria-item.tall { grid-row: span 2; }
+    .galeria-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .5s ease; }
+    .galeria-item:hover img { transform: scale(1.08); }
+    .galeria-item::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgba(18,18,18,.55) 0%, transparent 45%); opacity: 0; transition: opacity .3s; }
+    .galeria-item:hover::after { opacity: 1; }
+    .galeria-zoom { position: absolute; right: 14px; bottom: 14px; width: 38px; height: 38px; border-radius: 50%; background: rgba(227,6,19,.9); display: flex; align-items: center; justify-content: center; opacity: 0; transform: scale(.8); transition: opacity .3s, transform .3s; }
+    .galeria-item:hover .galeria-zoom { opacity: 1; transform: scale(1); }
+    .galeria-zoom svg { width: 18px; height: 18px; stroke: var(--branco); fill: none; stroke-width: 2; }
+
+    /* ════════ CTA FAIXA ════════ */
+    #cta-faixa { position: relative; padding: 120px 0; background-image: url('images/oficina-fachada-2.jpg'); background-size: cover; background-position: center 60%; }
+    #cta-faixa::before { content: ''; position: absolute; inset: 0; background: linear-gradient(95deg, rgba(12,12,12,0.94) 0%, rgba(12,12,12,0.8) 55%, rgba(12,12,12,0.4) 100%); }
+    .cta-inner { position: relative; z-index: 1; max-width: 560px; }
+    .cta-inner .btn { margin-top: 8px; }
+
+    /* ════════ CONTATO ════════ */
+    #contato {
+      position: relative; overflow: hidden;
+      background-image: linear-gradient(rgba(246,246,246,.84), rgba(246,246,246,.84)), url('images/bg-contato-motor.jpg');
+      background-size: cover; background-position: center;
+    }
+    #contato .container { position: relative; z-index: 1; }
+    .contato-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+    .contato-header { margin-bottom: 40px; }
+    .info-list { display: grid; gap: 18px; }
+    .info-item { display: flex; gap: 18px; align-items: flex-start; background: var(--branco); border: 1px solid rgba(18,18,18,.08); border-radius: var(--radius-lg); padding: 22px 24px; transition: border-color .25s, box-shadow .25s; }
+    .info-item:hover { border-color: rgba(227,6,19,.4); box-shadow: var(--sombra); }
+    .info-icon { display: inline-flex; align-items: center; justify-content: center; width: 46px; height: 46px; border-radius: 50%; background: var(--preto); flex-shrink: 0; }
+    .info-icon svg { width: 20px; height: 20px; fill: none; stroke: var(--vermelho-2); stroke-width: 1.7; }
+    .info-text strong { display: block; font-family: var(--ff-corpo); font-size: .8rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--texto); margin-bottom: 4px; }
+    .info-text p, .info-text a { color: var(--texto-leve); font-size: .93rem; }
+    .info-text a:hover { color: var(--vermelho); }
+
+    .mapa-frame { border-radius: var(--radius-lg); overflow: hidden; box-shadow: var(--sombra); height: 100%; min-height: 420px; border: 1px solid rgba(18,18,18,.08); }
+    .mapa-frame iframe { width: 100%; height: 100%; min-height: 420px; border: 0; display: block; }
+
+    /* ════════ FOOTER ════════ */
+    footer { background: var(--preto); color: rgba(255,255,255,.7); padding-top: 70px; }
+    .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1.2fr; gap: 48px; padding-bottom: 48px; }
+    .footer-logo-wrap { margin-bottom: 18px; }
+    .footer-logo-wrap img { height: 60px; width: auto; }
+    .footer-brand p { font-size: .9rem; max-width: 300px; color: rgba(255,255,255,.55); text-transform: none; }
+    footer h4 { font-family: var(--ff-corpo); font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--branco); margin-bottom: 18px; }
+    footer .footer-nav ul { display: grid; gap: 12px; }
+    footer .footer-nav a { font-size: .9rem; transition: color .2s; }
+    footer .footer-nav a:hover { color: var(--vermelho-2); }
+    .footer-info p { font-size: .9rem; margin-bottom: 8px; }
+    .footer-info a:hover { color: var(--vermelho-2); }
+    .footer-bottom { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; padding: 24px 0; border-top: 1px solid rgba(255,255,255,.1); font-size: .8rem; color: rgba(255,255,255,.45); }
+
+    /* ════════ WHATSAPP FLOAT (fixo, discreto, sem animação) ════════ */
+    .wa-float { position: fixed; bottom: 26px; right: 26px; z-index: 998; width: 56px; height: 56px; border-radius: 50%; background: #25D366; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(0,0,0,.25); transition: background .2s; }
+    .wa-float:hover { background: #1FBD5A; }
+    .wa-float svg { width: 27px; height: 27px; fill: var(--branco); }
+
+    /* ════════ LIGHTBOX ════════ */
+    .lightbox-overlay { position: fixed; inset: 0; z-index: 3000; background: rgba(10,10,10,0.94); display: flex; align-items: center; justify-content: center; padding: 50px; opacity: 0; visibility: hidden; transition: opacity .25s ease, visibility .25s; }
+    .lightbox-overlay.open { opacity: 1; visibility: visible; }
+    .lightbox-overlay img { max-width: 100%; max-height: 100%; border-radius: var(--radius-lg); box-shadow: 0 20px 60px rgba(0,0,0,.5); }
+    .lightbox-close { position: absolute; top: 22px; right: 26px; width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.3); display: flex; align-items: center; justify-content: center; color: var(--branco); transition: background .2s; }
+    .lightbox-close:hover { background: rgba(255,255,255,.18); }
+    .lightbox-close svg { width: 20px; height: 20px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+
+    /* ════════ REVEAL / FADE ════════ */
+    .fade-up   { opacity: 0; transform: translateY(30px); transition: opacity .65s ease, transform .65s ease; }
+    .fade-up.fade-left  { transform: translateX(-34px); }
+    .fade-up.fade-right { transform: translateX(34px); }
+    .fade-up.visible { opacity: 1; transform: none; }
+
+    /* ════════ VOLTAR AO TOPO ════════ */
+    .back-to-top { position: fixed; bottom: 96px; right: 30px; z-index: 998; width: 44px; height: 44px; border-radius: 50%; background: var(--preto); color: var(--vermelho-2); display: flex; align-items: center; justify-content: center; box-shadow: var(--sombra); opacity: 0; visibility: hidden; transform: translateY(10px); transition: opacity .3s ease, transform .3s ease, visibility .3s, background .25s ease; }
+    .back-to-top.show { opacity: 1; visibility: visible; transform: none; }
+    .back-to-top:hover { background: var(--vermelho); color: var(--branco); }
+    .back-to-top svg { width: 19px; height: 19px; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .fade-up { opacity: 1; transform: none; transition: none; }
+      .marquee-track { animation: none; }
+      .btn:hover::after { animation: none; }
+      .tilt-card { transition: none; }
+    }
+
+    /* ════════ RESPONSIVO ════════ */
+    @media (min-width: 1025px) and (max-width: 1279px) {
+      .nav-links { gap: 18px; }
+      .valores-grid { grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    }
+
+    @media (max-width: 1024px) {
+      .nav-links > a:not(.nav-cta) { display: none; }
+      .hamburger { display: flex; }
+      #navMenu { display: block; }
+      .valores-grid { grid-template-columns: repeat(2, 1fr); }
+      .servicos-grid { grid-template-columns: repeat(2, 1fr); }
+      .sobre-grid { grid-template-columns: 1fr; gap: 48px; }
+      .sobre-media { max-width: 480px; margin: 0 auto; width: 100%; }
+      .contato-grid { grid-template-columns: 1fr; gap: 40px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 36px; }
+      .footer-brand p { max-width: 100%; }
+      .galeria-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 220px; }
+      .galeria-item.tall { grid-row: span 2; }
+    }
+
+    @media (max-width: 900px) {
+      section { padding: 76px 0; }
+      .mv-grid { grid-template-columns: 1fr; }
+      .hero-meta { flex-wrap: wrap; gap: 22px; }
+      #cta-faixa { padding: 90px 0; text-align: center; }
+      .cta-inner { max-width: 100%; }
+      .cta-inner .section-eyebrow { justify-content: center; }
+    }
+
+    @media (max-width: 640px) {
+      .container { width: 92%; }
+      .hero-badge { font-size: .68rem; padding: 8px 14px; text-align: center; }
+      #hero h1 { font-size: 2.7rem; }
+      .hero-btns .btn { width: 100%; }
+      .hero-btns { flex-direction: column; }
+      .valores-grid { grid-template-columns: 1fr; }
+      .servicos-grid { grid-template-columns: 1fr; }
+      .mv-card, .servico-card { padding: 28px 24px; }
+      .info-item { padding: 18px 20px; }
+      .sobre-frame img { height: 320px; }
+      .mapa-frame, .mapa-frame iframe { min-height: 300px; }
+      .galeria-grid { grid-template-columns: 1fr; grid-auto-rows: 260px; }
+      .galeria-item.tall { grid-row: span 1; }
+      .footer-grid { grid-template-columns: 1fr; gap: 30px; text-align: left; }
+      .footer-bottom { flex-direction: column; text-align: center; }
+      .sobre-selo { right: 8px; bottom: -18px; padding: 16px 20px; }
+      .lightbox-overlay { padding: 20px; }
+      .lightbox-close { top: 12px; right: 14px; width: 38px; height: 38px; }
+      .wa-float { width: 52px; height: 52px; bottom: 18px; right: 18px; }
+      .back-to-top { width: 40px; height: 40px; bottom: 80px; right: 22px; }
+      .logo-wrap img { height: 44px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- ══ HEADER ══ -->
+  <header id="header" role="banner">
+    <div class="container header-inner">
+      <a href="#hero" class="logo-wrap" aria-label="Dr Diesel — página inicial">
+        <img src="images/logo.png" alt="Dr Diesel Auto Elétrica e Injeção Eletrônica">
+      </a>
+      <nav class="nav-links" role="navigation" aria-label="Menu principal">
+        <a href="#sobre">Sobre</a>
+        <a href="#servicos">Serviços</a>
+        <a href="#valores">Valores</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#contato">Contato</a>
+        <a href="https://wa.me/5594992796896?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20falar%20com%20a%20Dr%20Diesel." target="_blank" rel="noopener" class="nav-cta">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          WhatsApp
+        </a>
+      </nav>
+      <button class="hamburger" id="hamburgerBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="navMenu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- NAV MOBILE -->
+  <nav id="navMenu" aria-label="Menu mobile" aria-hidden="true">
+    <ul>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#servicos">Serviços</a></li>
+      <li><a href="#valores">Valores</a></li>
+      <li><a href="#galeria">Galeria</a></li>
+      <li><a href="#contato">Contato</a></li>
+      <li><a href="https://wa.me/5594992796896?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20falar%20com%20a%20Dr%20Diesel." target="_blank" rel="noopener">Falar pelo WhatsApp</a></li>
+    </ul>
+  </nav>
+
+  <!-- ══ HERO ══ -->
+  <section id="hero" aria-label="Apresentação">
+    <div class="container hero-inner">
+      <span class="hero-badge">
+        <svg viewBox="0 0 24 24"><path d="M12 2l2.9 6.26L22 9.27l-5 4.7L18.4 21 12 17.27 5.6 21 7 13.97l-5-4.7 7.1-1.01z"/></svg>
+        Novos em Marabá, com estrutura completa
+      </span>
+      <h1>Dr <span>Diesel</span></h1>
+      <h2>Auto elétrica, injeção eletrônica e diagnóstico computadorizado para carros, caminhões, ônibus e máquinas agrícolas em Marabá/PA.</h2>
+      <span class="hero-slogan">Dr Diesel, a solução pra seu problema diesel</span>
+      <div class="hero-btns">
+        <a href="https://wa.me/5594992796896?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20saber%20mais%20sobre%20a%20Dr%20Diesel." target="_blank" rel="noopener" class="btn btn-vermelho">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Falar no WhatsApp
+        </a>
+        <a href="#servicos" class="btn btn-outline-w">Ver serviços</a>
+      </div>
+      <div class="hero-meta">
+        <div class="hero-meta-item">
+          <strong>2026</strong>
+          <span>Ano de fundação</span>
+        </div>
+        <div class="hero-meta-item">
+          <strong>100%</strong>
+          <span>Diagnóstico computadorizado</span>
+        </div>
+        <div class="hero-meta-item">
+          <strong>PA</strong>
+          <span>Marabá e região</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MARQUEE -->
+  <div class="marquee-strip" aria-hidden="true">
+    <div class="marquee-track">
+      <span class="marquee-item">Auto elétrica <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Injeção eletrônica <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Diagnóstico computadorizado <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Mecânica diesel e pesados <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Marabá/PA <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Auto elétrica <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Injeção eletrônica <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Diagnóstico computadorizado <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Mecânica diesel e pesados <span class="marquee-sep">✦</span></span>
+      <span class="marquee-item">Marabá/PA <span class="marquee-sep">✦</span></span>
+    </div>
+  </div>
+
+  <!-- ══ SOBRE ══ -->
+  <section id="sobre" aria-labelledby="sobre-titulo">
+    <div class="container sobre-grid">
+      <div class="sobre-media fade-up fade-left">
+        <div class="sobre-frame">
+          <img src="images/oficina-balcao.jpg" alt="Balcão de atendimento da Dr Diesel com peças de auto elétrica" loading="lazy">
+        </div>
+        <div class="sobre-selo">
+          <strong>2026</strong>
+          <span>Nossa fundação</span>
+        </div>
+      </div>
+      <div class="sobre-text fade-up fade-right">
+        <span class="section-eyebrow">Nossa história</span>
+        <h2 class="section-title" id="sobre-titulo">Uma empresa nascida de um <span>sonho</span></h2>
+        <p>A Dr Diesel nasceu de um sonho: depois de anos de dedicação como funcionário na área automotiva, o fundador decidiu conquistar a própria empresa.</p>
+        <p>Criada em 2026, a Dr Diesel já nasce com uma estrutura completa e em rápido crescimento, levando auto elétrica, injeção eletrônica e diagnóstico computadorizado para carros, caminhões, ônibus e máquinas agrícolas em Marabá e região.</p>
+        <p>Atuamos no mercado trazendo a melhor qualidade em serviços e produtos, com tecnologia e conhecimento técnico para manter nossos clientes em movimento com segurança e confiança.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ MISSÃO & VISÃO ══ -->
+  <section id="mv" aria-labelledby="mv-titulo">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:56px" class="fade-up">
+        <span class="section-eyebrow center">O que nos guia</span>
+        <h2 class="section-title" id="mv-titulo">Missão e <span>visão</span></h2>
+      </div>
+      <div class="mv-grid">
+        <div class="mv-card fade-up fade-left tilt-card">
+          <div class="mv-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="0.6" fill="currentColor" stroke="none"/></svg></div>
+          <h3>Missão</h3>
+          <p>Entregar soluções automotivas com excelência em auto elétrica, injeção eletrônica e sistemas diesel, utilizando tecnologia, conhecimento técnico e atendimento transparente para manter nossos clientes em movimento com segurança e confiança.</p>
+        </div>
+        <div class="mv-card fade-up fade-right tilt-card" style="transition-delay:.1s">
+          <div class="mv-icon"><svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg></div>
+          <h3>Visão</h3>
+          <p>Ser a empresa mais lembrada e respeitada em Marabá e na região Norte quando o assunto for diagnóstico, reparação e tecnologia automotiva, crescendo de forma sustentável e sendo referência em qualidade e inovação.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ VALORES ══ -->
+  <section id="valores" aria-labelledby="valores-titulo">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:56px" class="fade-up">
+        <span class="section-eyebrow light center">Nossos princípios</span>
+        <h2 class="section-title light" id="valores-titulo">Valores que nos <span>movem</span></h2>
+        <p class="section-desc light center">O que sustenta cada diagnóstico, cada reparo e cada relação de confiança com nossos clientes.</p>
+      </div>
+      <div class="valores-grid">
+        <div class="valor-card fade-up tilt-card">
+          <span class="valor-num">01</span>
+          <h3>Honestidade</h3>
+          <p>Honestidade em cada diagnóstico.</p>
+        </div>
+        <div class="valor-card fade-up tilt-card" style="transition-delay:.05s">
+          <span class="valor-num">02</span>
+          <h3>Excelência técnica</h3>
+          <p>Excelência técnica e aprendizado contínuo.</p>
+        </div>
+        <div class="valor-card fade-up tilt-card" style="transition-delay:.1s">
+          <span class="valor-num">03</span>
+          <h3>Respeito</h3>
+          <p>Respeito às pessoas.</p>
+        </div>
+        <div class="valor-card fade-up tilt-card" style="transition-delay:.15s">
+          <span class="valor-num">04</span>
+          <h3>Qualidade</h3>
+          <p>Compromisso com a qualidade.</p>
+        </div>
+        <div class="valor-card fade-up tilt-card" style="transition-delay:.05s">
+          <span class="valor-num">05</span>
+          <h3>Agilidade</h3>
+          <p>Agilidade e responsabilidade.</p>
+        </div>
+        <div class="valor-card fade-up tilt-card" style="transition-delay:.1s">
+          <span class="valor-num">06</span>
+          <h3>Inovação</h3>
+          <p>Inovação e uso de tecnologia.</p>
+        </div>
+        <div class="valor-card fade-up tilt-card" style="transition-delay:.15s">
+          <span class="valor-num">07</span>
+          <h3>Equipe</h3>
+          <p>Trabalho em equipe.</p>
+        </div>
+        <div class="valor-card fade-up tilt-card" style="transition-delay:.2s">
+          <span class="valor-num">08</span>
+          <h3>Satisfação</h3>
+          <p>Foco na satisfação do cliente.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ SERVIÇOS ══ -->
+  <section id="servicos" aria-labelledby="servicos-titulo">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:56px" class="fade-up">
+        <span class="section-eyebrow center">O que fazemos</span>
+        <h2 class="section-title" id="servicos-titulo">Nossos <span>serviços</span></h2>
+        <p class="section-desc center">Soluções completas em elétrica e injeção eletrônica para carros, caminhões, ônibus e máquinas agrícolas.</p>
+      </div>
+      <div class="servicos-grid">
+        <div class="servico-card fade-up tilt-card">
+          <div class="servico-icon"><svg viewBox="0 0 24 24"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <h3>Auto elétrica</h3>
+          <p>Diagnóstico e reparo de sistemas elétricos automotivos, para todo tipo de veículo.</p>
+        </div>
+        <div class="servico-card fade-up tilt-card" style="transition-delay:.05s">
+          <div class="servico-icon"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg></div>
+          <h3>Injeção eletrônica</h3>
+          <p>Reparo e ajuste de sistemas de injeção eletrônica com precisão técnica.</p>
+        </div>
+        <div class="servico-card fade-up tilt-card" style="transition-delay:.1s">
+          <div class="servico-icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <h3>Diagnóstico computadorizado</h3>
+          <p>Scanner automotivo para identificar com exatidão a causa do problema.</p>
+        </div>
+        <div class="servico-card fade-up tilt-card" style="transition-delay:.15s">
+          <div class="servico-icon"><svg viewBox="0 0 24 24"><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M5 17H3V8l3-5h9l4 5h2v9h-2M9 17h6M9 3v4M14 3v4"/></svg></div>
+          <h3>Mecânica diesel e pesados</h3>
+          <p>Manutenção especializada em caminhões, ônibus, tratores e máquinas agrícolas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ GALERIA ══ -->
+  <section id="galeria" aria-labelledby="galeria-titulo">
+    <div class="container">
+      <div style="text-align:center; margin-bottom:56px" class="fade-up">
+        <span class="section-eyebrow center">Em imagens</span>
+        <h2 class="section-title" id="galeria-titulo">Nossa <span>oficina</span></h2>
+        <p class="section-desc center">Um pouco do dia a dia da Dr Diesel: estrutura, estoque de peças e os veículos que passam por aqui.</p>
+      </div>
+      <div class="galeria-grid fade-up">
+        <div class="galeria-item tall" onclick="openLightbox(this)">
+          <img src="images/oficina-estoque.jpg" alt="Estoque de peças de auto elétrica da Dr Diesel" loading="lazy">
+          <span class="galeria-zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+        </div>
+        <div class="galeria-item" onclick="openLightbox(this)">
+          <img src="images/galeria-caminhao-1.jpg" alt="Caminhões dos Correios atendidos pela Dr Diesel" loading="lazy">
+          <span class="galeria-zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+        </div>
+        <div class="galeria-item" onclick="openLightbox(this)">
+          <img src="images/galeria-caminhao-2.jpg" alt="Caminhões em manutenção na oficina Dr Diesel" loading="lazy">
+          <span class="galeria-zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+        </div>
+        <div class="galeria-item" onclick="openLightbox(this)">
+          <img src="images/galeria-oficina-interna.jpg" alt="Área interna da oficina Dr Diesel com caminhões no pátio" loading="lazy">
+          <span class="galeria-zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+        </div>
+        <div class="galeria-item" onclick="openLightbox(this)">
+          <img src="images/galeria-caminhao-3.jpg" alt="Caminhão com guincho atendido pela Dr Diesel" loading="lazy">
+          <span class="galeria-zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+        </div>
+        <div class="galeria-item" onclick="openLightbox(this)">
+          <img src="images/galeria-caminhao-4.jpg" alt="Caminhão Mercedes-Benz atendido pela equipe Dr Diesel" loading="lazy">
+          <span class="galeria-zoom"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CTA FAIXA ══ -->
+  <section id="cta-faixa" aria-label="Fale com a Dr Diesel">
+    <div class="container">
+      <div class="cta-inner fade-up">
+        <span class="section-eyebrow light">Vamos conversar</span>
+        <h2 class="section-title light">Seu veículo em <span>boas mãos</span></h2>
+        <p class="section-desc light">Entre em contato agora mesmo e agende o diagnóstico do seu carro, caminhão, ônibus ou máquina agrícola.</p>
+        <a href="https://wa.me/5594992796896?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20agendar%20um%20atendimento." target="_blank" rel="noopener" class="btn btn-vermelho">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Solicitar atendimento
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ CONTATO ══ -->
+  <section id="contato" aria-labelledby="contato-titulo">
+    <div class="container">
+      <div class="contato-header fade-up" style="text-align:center; max-width:640px; margin:0 auto 56px;">
+        <span class="section-eyebrow center">Contato</span>
+        <h2 class="section-title" id="contato-titulo">Fale com a <span>Dr Diesel</span></h2>
+        <p class="section-desc center">Estamos prontos para diagnosticar e resolver o problema do seu veículo.</p>
+      </div>
+
+      <div class="contato-grid">
+        <div class="info-list fade-up fade-left">
+          <div class="info-item">
+            <span class="info-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 6.5-9 12-9 12s-9-5.5-9-12a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></span>
+            <div class="info-text">
+              <strong>Endereço</strong>
+              <p>Rod. PA-150, s/n — Folha IND, Quadra 22, Lote 05-A<br>Marabá/PA</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="info-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg></span>
+            <div class="info-text">
+              <strong>Horário de funcionamento</strong>
+              <p>Segunda a sábado: 8h às 19h</p>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="info-icon"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg></span>
+            <div class="info-text">
+              <strong>E-mail</strong>
+              <p><a href="mailto:drdiesel2026@gmail.com">drdiesel2026@gmail.com</a></p>
+            </div>
+          </div>
+          <div class="info-item">
+            <span class="info-icon"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span>
+            <div class="info-text">
+              <strong>WhatsApp</strong>
+              <p><a href="https://wa.me/5594992796896" target="_blank" rel="noopener">(94) 99279-6896</a></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="mapa-frame fade-up fade-right">
+          <iframe src="https://www.google.com/maps?q=Rod.+PA-150,+s/n,+Folha+IND,+Quadra+22,+Lote+05-A,+Marab%C3%A1+-+PA&output=embed" title="Localização da Dr Diesel em Marabá/PA" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <div class="footer-logo-wrap"><img src="images/logo-original.png" alt="Dr Diesel Auto Elétrica e Injeção Eletrônica"></div>
+          <p>Auto elétrica, injeção eletrônica e diagnóstico computadorizado para carros, caminhões, ônibus e máquinas agrícolas em Marabá/PA.</p>
+        </div>
+        <div class="footer-nav">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="#sobre">Sobre nós</a></li>
+            <li><a href="#servicos">Serviços</a></li>
+            <li><a href="#valores">Valores</a></li>
+            <li><a href="#galeria">Galeria</a></li>
+            <li><a href="#contato">Contato</a></li>
+          </ul>
+        </div>
+        <div class="footer-info">
+          <h4>Contato</h4>
+          <p>Rod. PA-150, s/n — Marabá/PA</p>
+          <p>Segunda a sábado: 8h às 19h</p>
+          <p><a href="mailto:drdiesel2026@gmail.com">drdiesel2026@gmail.com</a></p>
+          <p><a href="https://wa.me/5594992796896" target="_blank" rel="noopener">(94) 99279-6896</a></p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>Dr Diesel Elétrica E Injeção Eletrônica Ltda · CNPJ: 60.794.825/0001-57</p>
+        <p>© 2026 Dr Diesel · Todos os direitos reservados</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Rodapé MonteSite - Atualização Automática -->
+  <div id="montesite-footer-badge"></div>
+  <script src="https://vaabpicspdbolvutnscp.supabase.co/functions/v1/get-footer-iframe"></script>
+
+  <a href="#hero" class="back-to-top" id="backToTop" aria-label="Voltar ao topo da página">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+  </a>
+
+  <a href="https://wa.me/5594992796896?text=Ol%C3%A1!%20Vim%20pelo%20site%20e%20gostaria%20de%20um%20atendimento." class="wa-float" target="_blank" rel="noopener" aria-label="Fale conosco pelo WhatsApp">
+    <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+  </a>
+
+  <!-- ══ LIGHTBOX ══ -->
+  <div class="lightbox-overlay" id="lightbox" role="dialog" aria-modal="true" aria-label="Imagem ampliada">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Fechar imagem">
+      <svg viewBox="0 0 24 24"><line x1="5" y1="5" x2="19" y2="19"/><line x1="19" y1="5" x2="5" y2="19"/></svg>
+    </button>
+    <img id="lightboxImg" src="" alt="">
+  </div>
+
+  <script>
+    /* ── SCROLL PROGRESS ── */
+    var scrollProgress = document.getElementById('scrollProgress');
+    window.addEventListener('scroll', function() {
+      var h = document.documentElement;
+      var pct = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+      scrollProgress.style.width = pct + '%';
+    });
+
+    /* ── HEADER SOMBRA ── */
+    var header = document.getElementById('header');
+    window.addEventListener('scroll', function() {
+      header.classList.toggle('scrolled', window.scrollY > 20);
+    });
+
+    /* ── MENU MOBILE ── */
+    var hamburger = document.getElementById('hamburgerBtn');
+    var navMenu   = document.getElementById('navMenu');
+    hamburger.addEventListener('click', function() {
+      var isOpen = navMenu.classList.toggle('open');
+      hamburger.classList.toggle('open', isOpen);
+      hamburger.setAttribute('aria-expanded', isOpen);
+      navMenu.setAttribute('aria-hidden', !isOpen);
+    });
+    document.querySelectorAll('#navMenu a').forEach(function(a) {
+      a.addEventListener('click', function() {
+        navMenu.classList.remove('open');
+        hamburger.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+        navMenu.setAttribute('aria-hidden', 'true');
+      });
+    });
+
+    /* ── FADE UP ── */
+    var fadeEls = document.querySelectorAll('.fade-up');
+    var obs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          obs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    fadeEls.forEach(function(el) { obs.observe(el); });
+
+    /* ── SCROLL SUAVE APENAS EM CLIQUES (evita pulo animado ao abrir com #âncora na URL) ── */
+    if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    document.querySelectorAll('a[href^="#"]:not([href="#"])').forEach(function(a) {
+      a.addEventListener('click', function(e) {
+        var t = document.querySelector(a.getAttribute('href'));
+        if (!t) return;
+        e.preventDefault();
+        t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    });
+
+    /* ── SCROLLSPY NO MENU ── */
+    var navAnchors = document.querySelectorAll('.nav-links a[href^="#"], #navMenu a[href^="#"]');
+    var spySections = Array.prototype.slice.call(
+      new Set(Array.prototype.map.call(navAnchors, function(a) { return a.getAttribute('href'); }))
+    ).map(function(id) { return document.querySelector(id); }).filter(Boolean);
+
+    var spyObserver = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          var id = '#' + entry.target.id;
+          navAnchors.forEach(function(a) {
+            a.classList.toggle('active', a.getAttribute('href') === id);
+          });
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px', threshold: 0 });
+    spySections.forEach(function(sec) { spyObserver.observe(sec); });
+
+    /* ── VOLTAR AO TOPO ── */
+    var backToTop = document.getElementById('backToTop');
+    window.addEventListener('scroll', function() {
+      backToTop.classList.toggle('show', window.scrollY > 600);
+    }, { passive: true });
+
+    /* ── UNDERLINE DOS TÍTULOS AO ENTRAR EM TELA ── */
+    var titleObs = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('line-active');
+          titleObs.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    document.querySelectorAll('.section-title').forEach(function(el) { titleObs.observe(el); });
+
+    /* ── PARALLAX SUAVE NO HERO ── */
+    var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var hero = document.getElementById('hero');
+    if (hero && !reduceMotion) {
+      window.addEventListener('scroll', function() {
+        if (window.innerWidth <= 900) { hero.style.backgroundPosition = ''; return; }
+        var y = Math.min(window.scrollY, 700);
+        hero.style.backgroundPosition = 'center ' + (55 + y * 0.02) + '%';
+      }, { passive: true });
+    }
+
+    /* ── TILT 3D NOS CARDS ── */
+    var isTouch = window.matchMedia('(hover: none)').matches;
+    if (!reduceMotion && !isTouch) {
+      document.querySelectorAll('.tilt-card').forEach(function(card) {
+        var strength = 6;
+        card.addEventListener('mousemove', function(e) {
+          var rect = card.getBoundingClientRect();
+          var x = (e.clientX - rect.left) / rect.width - 0.5;
+          var y = (e.clientY - rect.top) / rect.height - 0.5;
+          card.style.transform = 'translateY(-6px) rotateX(' + (-y * strength).toFixed(2) + 'deg) rotateY(' + (x * strength).toFixed(2) + 'deg)';
+        });
+        card.addEventListener('mouseleave', function() {
+          card.style.transform = '';
+        });
+      });
+    }
+
+    /* ── LIGHTBOX DA GALERIA ── */
+    var lightbox = document.getElementById('lightbox');
+    var lightboxImg = document.getElementById('lightboxImg');
+    var lightboxClose = document.getElementById('lightboxClose');
+    function openLightbox(item) {
+      var img = item.querySelector('img');
+      lightboxImg.src = img.currentSrc || img.src;
+      lightboxImg.alt = img.alt || '';
+      lightbox.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox() {
+      lightbox.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+    lightboxClose.addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', function(e) { if (e.target === lightbox) closeLightbox(); });
+    document.addEventListener('keydown', function(e) { if (e.key === 'Escape' && lightbox.classList.contains('open')) closeLightbox(); });
+  </script>
+</body>
+</html>
